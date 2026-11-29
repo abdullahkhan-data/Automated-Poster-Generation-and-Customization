@@ -34,7 +34,14 @@ cd "Automated-Poster-Generation-and-Customization/Deployed Code/Code"
 pip install streamlit requests pillow
 ```
 
-Set your own Hugging Face access token in the `headers` of `BackgroundGenerator` in `Code.py`, then run:
+Set your API keys as environment variables (see `.env.example`); keys are never stored in the code:
+
+```bash
+export HF_API_TOKEN=your-hugging-face-token        # PowerShell: $env:HF_API_TOKEN="..."
+export OPENAI_API_KEY=your-openai-api-key          # only needed for the prototype in Backgroung Generation/app.py
+```
+
+Then run:
 
 ```bash
 streamlit run Code.py

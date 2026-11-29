@@ -13,7 +13,7 @@ gl_image = Image.new("RGB", gl_background_size, "black")
 class BackgroundGenerator:
     def __init__(self):
         self.api_url = "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0"
-        self.headers = {"Authorization": "Bearer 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"}
+        self.headers = {"Authorization": f"Bearer {os.environ.get('HF_API_TOKEN', '')}"}
         self.genre_options = ["Event", "Educational", "Health"]
 
     def query(self, payload):

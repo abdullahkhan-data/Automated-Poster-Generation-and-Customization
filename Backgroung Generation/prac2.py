@@ -1,7 +1,8 @@
+import os
 import requests
 
 API_URL = "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0"
-headers = {"Authorization": "Bearer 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"}
+headers = {"Authorization": f"Bearer {os.environ.get('HF_API_TOKEN', '')}"}
 
 def query(payload):
 	response = requests.post(API_URL, headers=headers, json=payload)

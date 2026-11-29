@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import requests
 import io
@@ -7,8 +8,8 @@ import openai
 class BackgroundGenerator:
     def __init__(self):
         self.api_url = "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0"
-        self.headers = {"Authorization": "Bearer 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"}
-        openai.api_key = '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'
+        self.headers = {"Authorization": f"Bearer {os.environ.get('HF_API_TOKEN', '')}"}
+        openai.api_key = os.environ.get('OPENAI_API_KEY', '')
         self.genre_options = ["Event", "Educational", "Health"]
 
     def query(self, payload):

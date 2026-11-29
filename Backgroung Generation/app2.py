@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import requests
 import io
@@ -6,7 +7,7 @@ from PIL import Image
 API_URL_GENRE = "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0"
 API_URL_PROMPT = "https://api-inference.huggingface.co/models/humarin/chatgpt_paraphraser_on_T5_base"
 
-HEADERS = {"Authorization": "Bearer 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"}
+HEADERS = {"Authorization": f"Bearer {os.environ.get('HF_API_TOKEN', '')}"}
 
 def query_genre(payload):
     response = requests.post(API_URL_GENRE, headers=HEADERS, json=payload)
